@@ -1,0 +1,68 @@
+# RESPLE2 configuration for the benchmark's canonical bag (see
+# benchmark-HDMapping-Orchestration README, "Canonical bag": /lidar/pointcloud
+# PointCloud2 with x y z intensity ring time t, /lidar/imu in m/s^2, both frame "lidar").
+# RESPLE2 ships no Ouster/Velodyne config, so this is the benchmark's Bunker base,
+# its own config_hopper_int.yaml, with only the sensor description changed:
+#   - topic_imu, topic_lidar: the canonical topics
+#   - lidar_type: Ouster, which reads x y z intensity and the uint32 `t` (ns),
+#     as RESPLE's canonical config does; scan_line 64 (Hesai QT64), blind 0.5 m
+#   - acc_ratio: false (the canonical IMU is already in m/s^2)
+#   - q_lb identity, t_lb zero (the canonical IMU is in the lidar frame)
+/**:
+  ros__parameters:
+    topic_imu: /lidar/imu
+    acc_ratio: false
+    lidars: ["Ouster"]
+    Ouster:
+      topic_lidar: /lidar/pointcloud
+      lidar_type: Ouster
+      scan_line: 64
+      blind: 0.5
+      q_lb: [1.0, 0.0, 0.0, 0.0]
+      t_lb: [0.0, 0.0, 0.0]
+      w_pt: 0.01
+      dept_err: 0.02
+      beam_err: 0.05
+      ds_scan_voxel: 0.5
+      if_dense_map: true
+    lidar_time_offset: 0.0
+
+    if_visual: false
+    if_kin: false
+
+    point_filter_num: 1
+    nn_thresh: 0.5
+    lidar_cov_floor: 0.01
+    coeff_cov: 5.0
+    max_layer: 2
+
+    min_knot_hz: 10
+    num_imu_upd: 3
+    thresh_p: 1.0
+    thresh_del: 0.2
+    num_points_upd: 500
+    geometry_batch:
+      enabled: true
+      check_stride: 64
+      min_information: 10000.0
+      min_eigen_ratio: 0.01
+    pred_acc_cov: [1.0,1.0,1.0]
+    pred_gyro_cov: [0.1, 0.1, 0.1]
+
+    cov_P0: 0.02
+    cov_RCP_pos_old: 0.1
+    cov_RCP_ort_old: 0.1
+    cov_RCP_pos_new: 0.1
+    cov_RCP_ort_new: 0.1
+    std_sys_pos: 1.0
+    std_sys_ort: 1.0
+    cov_acc: [0.01,0.01,0.01]
+    acc_huber_delta: 10.0
+    cov_gyro: [0.0001,0.0001,0.0001]
+    bias_acc_initial_var: [0.0002, 0.0002, 0.0002]
+    bias_gyro_initial_var: [0.0002, 0.0002, 0.0002]
+    bias_acc_rw_psd: [0.000002, 0.000002, 0.000002]
+    bias_gyro_rw_psd: [0.000002, 0.000002, 0.000002]
+    n_iter: 3
+
+    if_loop_closure: false

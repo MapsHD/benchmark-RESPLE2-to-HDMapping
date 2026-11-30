@@ -86,6 +86,8 @@ COPY ./src/resple2-to-hdmapping  ./src/resple2-to-hdmapping
 # check used by the run script.
 COPY ./overlay/launch/  ./src/RESPLE2/resple2/launch/
 COPY ./overlay/rviz/    ./src/RESPLE2/resple2/config/
+# Canonical-bag parameter file, installed with RESPLE2's own config/.
+COPY ./overlay/config/  ./src/RESPLE2/resple2/config/
 COPY ./overlay/scripts/ /ros2_ws/scripts/
 
 # The final guard fails the image build loudly if an executable is missing.

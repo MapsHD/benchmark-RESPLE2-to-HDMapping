@@ -29,9 +29,10 @@ ODOM_TOPIC="${ODOM_TOPIC:-/odometry}"
 CLOUD_TOPIC="${CLOUD_TOPIC:-/scan_world}"
 
 # RESPLE2 parameter file: a file on the host, or the name of one shipped with
-# RESPLE2 in its config/ folder. Default: RESPLE2's own config_hopper_int.yaml
-# (LiDAR-inertial, /livox/lidar + /livox/imu).
-CONFIG_FILE="${CONFIG_FILE:-config_hopper_int.yaml}"
+# RESPLE2 in its config/ folder (the benchmark adds config_canonical.yaml there).
+# Default: the benchmark's canonical bag (/lidar/pointcloud + /lidar/imu),
+# config_canonical.yaml.
+CONFIG_FILE="${CONFIG_FILE:-config_canonical.yaml}"
 
 # RViz on by default — the live view of how RESPLE2 tracks the dataset.
 USE_RVIZ="${USE_RVIZ:-1}"
@@ -53,7 +54,7 @@ usage() {
   echo
   echo "Environment variables:"
   echo "  CONFIG_FILE - RESPLE2 parameter file: a host *.yaml, or the name of one in"
-  echo "                RESPLE2's config/ folder     (default: config_hopper_int.yaml)"
+  echo "                RESPLE2's config/ folder     (default: config_canonical.yaml)"
   echo "  ODOM_TOPIC  - recorded odometry topic      (default: /odometry)"
   echo "  CLOUD_TOPIC - recorded scan topic          (default: /scan_world)"
   echo "  USE_RVIZ    - 1/0, launch RViz live view   (default: 1)"
